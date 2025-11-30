@@ -1,0 +1,389 @@
+{
+    "chapterId": "chapter_1",
+    "chapterTitle": "The Vanishing Signal",
+    "chapterDescription": "A mysterious disappearance in the neon-lit streets of Neo-Tokyo leads you into a web of corporate espionage and digital ghosts.",
+    "scenes": [
+        {
+            "sceneId": "scene_01",
+            "sceneType": "story",
+            "fieldAgentData": {
+                "imageUrl": "assets/images/ch1/crime_scene_alley.jpg",
+                "imageType": "single",
+                "visualHints": [
+                    {
+                        "choiceId": "investigate_device",
+                        "icon": "smartphone",
+                        "color": "#00F0FF"
+                    },
+                    {
+                        "choiceId": "follow_footprints",
+                        "icon": "footsteps",
+                        "color": "#FF00FF"
+                    }
+                ]
+            },
+            "handlerData": {
+                "narrationText": "The alley reeks of ozone and burnt circuitry. Your partner stands at the entrance, their flashlight cutting through the synthetic fog. According to the police report, Dr. Yuki Tanaka was last seen here three hours ago. Her neural implant went dark at 23:47. No distress signal. No struggle. Just... silence.",
+                "intelDocuments": [
+                    {
+                        "title": "Police Report #4721-B",
+                        "content": "Subject: Dr. Yuki Tanaka, 34, Lead Researcher at Helix Dynamics. Last known location: Shibuya District, Alley 7-B. Time: 23:47. Neural implant signal: TERMINATED. No signs of forced entry or struggle."
+                    }
+                ],
+                "choiceDescriptions": [
+                    {
+                        "choiceId": "investigate_device",
+                        "description": "Examine the damaged smartphone near the dumpster. It might contain her last communications."
+                    },
+                    {
+                        "choiceId": "follow_footprints",
+                        "description": "Follow the faint boot prints leading deeper into the alley. They don't match standard issue."
+                    }
+                ]
+            },
+            "sharedData": {
+                "narrationAudioUrl": "assets/audio/ch1/scene_01_narration.mp3",
+                "ambienceAudioUrl": "assets/audio/ambience/urban_night.mp3",
+                "audioDuration": 28
+            },
+            "choices": [
+                {
+                    "choiceId": "choice_01",
+                    "choiceType": "independent",
+                    "timerDuration": 45,
+                    "outcomes": [
+                        {
+                            "fieldAgentChoice": "investigate_device",
+                            "handlerChoice": "investigate_device",
+                            "nextSceneId": "scene_02a",
+                            "outcomeType": "success"
+                        },
+                        {
+                            "fieldAgentChoice": "follow_footprints",
+                            "handlerChoice": "follow_footprints",
+                            "nextSceneId": "scene_02b",
+                            "outcomeType": "success"
+                        },
+                        {
+                            "fieldAgentChoice": "investigate_device",
+                            "handlerChoice": "follow_footprints",
+                            "nextSceneId": "scene_02c",
+                            "outcomeType": "partial"
+                        }
+                    ],
+                    "chaosRoute": {
+                        "nextSceneId": "scene_02_chaos",
+                        "chaosNarration": "Your communication breaks down. Static fills the channel. When it clears, you've both made different calls. The investigation splits."
+                    }
+                }
+            ],
+            "metadata": {
+                "location": "Shibuya District, Alley 7-B",
+                "timeOfDay": "00:15",
+                "mood": "tense",
+                "showAdAfter": false
+            }
+        },
+        {
+            "sceneId": "scene_02a",
+            "sceneType": "story",
+            "fieldAgentData": {
+                "imageUrl": "assets/images/ch1/damaged_phone.jpg",
+                "imageType": "single",
+                "visualHints": [
+                    {
+                        "choiceId": "decrypt_messages",
+                        "icon": "lock_open",
+                        "color": "#00F0FF"
+                    },
+                    {
+                        "choiceId": "check_location_history",
+                        "icon": "map",
+                        "color": "#FFAA00"
+                    }
+                ]
+            },
+            "handlerData": {
+                "narrationText": "The phone's screen is cracked, but it flickers to life. Encrypted messages. Dozens of them. All from an unknown contact labeled 'GHOST'. The last message timestamp: 23:46. One minute before she vanished. Your partner holds it up to the light, waiting for your call.",
+                "intelDocuments": [
+                    {
+                        "title": "Encrypted Message Preview",
+                        "content": "FROM: GHOST | TIME: 23:46 | PREVIEW: 'They know about Project Lazarus. Get out. Now.'"
+                    }
+                ],
+                "choiceDescriptions": [
+                    {
+                        "choiceId": "decrypt_messages",
+                        "description": "Use the Handler's decryption tools to break into the encrypted messages. Risky, but could reveal critical intel."
+                    },
+                    {
+                        "choiceId": "check_location_history",
+                        "description": "Pull the phone's location history. See where she's been in the last 24 hours."
+                    }
+                ]
+            },
+            "sharedData": {
+                "narrationAudioUrl": "assets/audio/ch1/scene_02a_narration.mp3",
+                "ambienceAudioUrl": "assets/audio/ambience/electronic_hum.mp3",
+                "audioDuration": 25
+            },
+            "choices": [
+                {
+                    "choiceId": "choice_02a",
+                    "choiceType": "unanimous",
+                    "timerDuration": 40,
+                    "outcomes": [
+                        {
+                            "fieldAgentChoice": "decrypt_messages",
+                            "handlerChoice": "decrypt_messages",
+                            "nextSceneId": "scene_03a",
+                            "outcomeType": "success"
+                        },
+                        {
+                            "fieldAgentChoice": "check_location_history",
+                            "handlerChoice": "check_location_history",
+                            "nextSceneId": "scene_03b",
+                            "outcomeType": "success"
+                        }
+                    ],
+                    "chaosRoute": {
+                        "nextSceneId": "scene_03_chaos",
+                        "chaosNarration": "You can't agree. The phone's security system detects the indecision and wipes itself. The data is gone."
+                    }
+                }
+            ],
+            "metadata": {
+                "location": "Shibuya District, Alley 7-B",
+                "timeOfDay": "00:22",
+                "mood": "mysterious",
+                "showAdAfter": true
+            }
+        },
+        {
+            "sceneId": "scene_02b",
+            "sceneType": "story",
+            "fieldAgentData": {
+                "imageUrl": "assets/images/ch1/dark_corridor.jpg",
+                "imageType": "single",
+                "visualHints": [
+                    {
+                        "choiceId": "proceed_cautiously",
+                        "icon": "shield",
+                        "color": "#00FF88"
+                    },
+                    {
+                        "choiceId": "call_backup",
+                        "icon": "phone",
+                        "color": "#FF4444"
+                    }
+                ]
+            },
+            "handlerData": {
+                "narrationText": "The footprints lead to a maintenance door. It's been forced open recently—fresh scratches on the lock. Beyond it, a corridor descends into darkness. Your thermal scanner picks up residual heat signatures. Someone was here. Recently. But the corridor ahead... it's not on any official building plans.",
+                "intelDocuments": [
+                    {
+                        "title": "Thermal Scan Results",
+                        "content": "Heat signatures detected: 2 individuals, departed approximately 15 minutes ago. Direction: Northwest, descending."
+                    }
+                ],
+                "choiceDescriptions": [
+                    {
+                        "choiceId": "proceed_cautiously",
+                        "description": "Enter the corridor. Stay quiet. Stay sharp. You're trained for this."
+                    },
+                    {
+                        "choiceId": "call_backup",
+                        "description": "This feels wrong. Call for backup before proceeding. Better safe than sorry."
+                    }
+                ]
+            },
+            "sharedData": {
+                "narrationAudioUrl": "assets/audio/ch1/scene_02b_narration.mp3",
+                "ambienceAudioUrl": "assets/audio/ambience/distant_machinery.mp3",
+                "audioDuration": 30
+            },
+            "choices": [
+                {
+                    "choiceId": "choice_02b",
+                    "choiceType": "complementary",
+                    "timerDuration": 50,
+                    "outcomes": [
+                        {
+                            "fieldAgentChoice": "proceed_cautiously",
+                            "handlerChoice": "proceed_cautiously",
+                            "nextSceneId": "scene_04a",
+                            "outcomeType": "success"
+                        },
+                        {
+                            "fieldAgentChoice": "call_backup",
+                            "handlerChoice": "call_backup",
+                            "nextSceneId": "scene_04b",
+                            "outcomeType": "partial"
+                        }
+                    ],
+                    "chaosRoute": {
+                        "nextSceneId": "scene_04_chaos",
+                        "chaosNarration": "Your hesitation costs you. A security system activates. Alarms blare. The corridor seals itself. You're locked out."
+                    }
+                }
+            ],
+            "metadata": {
+                "location": "Underground Maintenance Corridor",
+                "timeOfDay": "00:28",
+                "mood": "suspenseful",
+                "showAdAfter": false
+            }
+        },
+        {
+            "sceneId": "scene_03a",
+            "sceneType": "decision",
+            "fieldAgentData": {
+                "imageUrl": "assets/images/ch1/encrypted_data.jpg",
+                "imageType": "single",
+                "visualHints": [
+                    {
+                        "choiceId": "trust_ghost",
+                        "icon": "handshake",
+                        "color": "#00F0FF"
+                    },
+                    {
+                        "choiceId": "report_to_agency",
+                        "icon": "building",
+                        "color": "#FF6600"
+                    }
+                ]
+            },
+            "handlerData": {
+                "narrationText": "The decryption breaks through. Messages flood your screen. GHOST isn't just a contact—they're an insider at Helix Dynamics. They've been feeding Dr. Tanaka classified information about Project Lazarus: an illegal neural cloning program. The last message is clear: 'Meet me at the old server farm. Sector 9. Come alone. Trust no one.' But there's a problem. Your agency has been compromised. Someone on the inside is working for Helix.",
+                "intelDocuments": [
+                    {
+                        "title": "GHOST Message Log",
+                        "content": "Project Lazarus is real. They're copying human consciousness. Tanaka found out. They took her. I can help you find her. Sector 9. Midnight. Come alone."
+                    },
+                    {
+                        "title": "Agency Alert",
+                        "content": "INTERNAL MEMO: All field agents report any contact with Helix Dynamics personnel immediately. Failure to comply will result in termination."
+                    }
+                ],
+                "choiceDescriptions": [
+                    {
+                        "choiceId": "trust_ghost",
+                        "description": "Go to Sector 9. Meet GHOST. This might be your only lead to finding Dr. Tanaka alive."
+                    },
+                    {
+                        "choiceId": "report_to_agency",
+                        "description": "Report everything to the agency. Follow protocol. Even if there's a mole, the system will handle it."
+                    }
+                ]
+            },
+            "sharedData": {
+                "narrationAudioUrl": "assets/audio/ch1/scene_03a_narration.mp3",
+                "ambienceAudioUrl": "assets/audio/ambience/data_stream.mp3",
+                "audioDuration": 35
+            },
+            "choices": [
+                {
+                    "choiceId": "choice_03a",
+                    "choiceType": "unanimous",
+                    "timerDuration": 60,
+                    "outcomes": [
+                        {
+                            "fieldAgentChoice": "trust_ghost",
+                            "handlerChoice": "trust_ghost",
+                            "nextSceneId": "scene_ending_ghost",
+                            "outcomeType": "success"
+                        },
+                        {
+                            "fieldAgentChoice": "report_to_agency",
+                            "handlerChoice": "report_to_agency",
+                            "nextSceneId": "scene_ending_agency",
+                            "outcomeType": "success"
+                        }
+                    ],
+                    "chaosRoute": {
+                        "nextSceneId": "scene_ending_chaos",
+                        "chaosNarration": "You can't decide. The moment passes. GHOST's signal goes dark. Dr. Tanaka's trail goes cold. The case is closed. Unsolved."
+                    }
+                }
+            ],
+            "metadata": {
+                "location": "Field Operations Van",
+                "timeOfDay": "00:45",
+                "mood": "critical",
+                "showAdAfter": true
+            }
+        },
+        {
+            "sceneId": "scene_ending_ghost",
+            "sceneType": "ending",
+            "fieldAgentData": {
+                "imageUrl": "assets/images/ch1/server_farm_meeting.jpg",
+                "imageType": "single"
+            },
+            "handlerData": {
+                "narrationText": "You meet GHOST in the abandoned server farm. They're younger than you expected. A Helix engineer, disillusioned and desperate. They hand you a data chip. 'This is everything. Lazarus. The clones. The disappearances. All of it.' They look over their shoulder. 'She's alive. For now. But you need to move fast. They're planning to transfer her consciousness tonight.' The screen fades to black. A message appears: 'CHAPTER 1 COMPLETE. THE HUNT CONTINUES IN CHAPTER 2.'",
+                "intelDocuments": []
+            },
+            "sharedData": {
+                "narrationAudioUrl": "assets/audio/ch1/ending_ghost.mp3",
+                "ambienceAudioUrl": "assets/audio/ambience/server_hum.mp3",
+                "audioDuration": 40
+            },
+            "choices": [],
+            "metadata": {
+                "location": "Sector 9 Server Farm",
+                "timeOfDay": "01:15",
+                "mood": "hopeful",
+                "showAdAfter": false
+            }
+        },
+        {
+            "sceneId": "scene_ending_agency",
+            "sceneType": "ending",
+            "fieldAgentData": {
+                "imageUrl": "assets/images/ch1/agency_betrayal.jpg",
+                "imageType": "single"
+            },
+            "handlerData": {
+                "narrationText": "You report to the agency. Your handler listens carefully. Too carefully. When you finish, they smile. 'Good work, agent. We'll take it from here.' But something's wrong. The room locks. Armed guards enter. Your handler's smile fades. 'You should have trusted GHOST. Helix owns us now.' The screen cuts to black. A message appears: 'CHAPTER 1 COMPLETE. BAD ENDING. RESTART TO TRY AGAIN.'",
+                "intelDocuments": []
+            },
+            "sharedData": {
+                "narrationAudioUrl": "assets/audio/ch1/ending_agency.mp3",
+                "ambienceAudioUrl": "assets/audio/ambience/ominous_drone.mp3",
+                "audioDuration": 35
+            },
+            "choices": [],
+            "metadata": {
+                "location": "Agency Headquarters",
+                "timeOfDay": "01:20",
+                "mood": "betrayal",
+                "showAdAfter": false
+            }
+        },
+        {
+            "sceneId": "scene_ending_chaos",
+            "sceneType": "ending",
+            "fieldAgentData": {
+                "imageUrl": "assets/images/ch1/case_closed.jpg",
+                "imageType": "single"
+            },
+            "handlerData": {
+                "narrationText": "The investigation stalls. Without a clear direction, the trail goes cold. Dr. Tanaka is declared missing, presumed dead. The case file is closed. Helix Dynamics releases a statement: 'A tragic loss for the scientific community.' But you know better. Somewhere in the neon-lit darkness, the truth waits. A message appears: 'CHAPTER 1 COMPLETE. CHAOS ENDING. COMMUNICATION IS KEY.'",
+                "intelDocuments": []
+            },
+            "sharedData": {
+                "narrationAudioUrl": "assets/audio/ch1/ending_chaos.mp3",
+                "ambienceAudioUrl": "assets/audio/ambience/rain.mp3",
+                "audioDuration": 30
+            },
+            "choices": [],
+            "metadata": {
+                "location": "Unknown",
+                "timeOfDay": "Unknown",
+                "mood": "melancholic",
+                "showAdAfter": false
+            }
+        }
+    ]
+}

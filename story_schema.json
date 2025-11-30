@@ -1,0 +1,255 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Whispers in the Static - Story Schema",
+    "description": "JSON schema for story chapters with asymmetrical information mechanics",
+    "type": "object",
+    "required": [
+        "chapterId",
+        "chapterTitle",
+        "scenes"
+    ],
+    "properties": {
+        "chapterId": {
+            "type": "string",
+            "description": "Unique identifier for the chapter (e.g., 'chapter_1')"
+        },
+        "chapterTitle": {
+            "type": "string",
+            "description": "Display title of the chapter"
+        },
+        "chapterDescription": {
+            "type": "string",
+            "description": "Brief description of the chapter"
+        },
+        "scenes": {
+            "type": "array",
+            "description": "Array of scene objects",
+            "items": {
+                "type": "object",
+                "required": [
+                    "sceneId",
+                    "fieldAgentData",
+                    "handlerData",
+                    "choices"
+                ],
+                "properties": {
+                    "sceneId": {
+                        "type": "string",
+                        "description": "Unique scene identifier (e.g., 'scene_01')"
+                    },
+                    "sceneType": {
+                        "type": "string",
+                        "enum": [
+                            "story",
+                            "decision",
+                            "ending"
+                        ],
+                        "description": "Type of scene"
+                    },
+                    "fieldAgentData": {
+                        "type": "object",
+                        "description": "Data visible only to Player A (Field Agent)",
+                        "required": [
+                            "imageUrl"
+                        ],
+                        "properties": {
+                            "imageUrl": {
+                                "type": "string",
+                                "description": "URL or asset path to the scene image"
+                            },
+                            "imageType": {
+                                "type": "string",
+                                "enum": [
+                                    "single",
+                                    "parallax"
+                                ],
+                                "description": "Single image or parallax layers"
+                            },
+                            "parallaxLayers": {
+                                "type": "array",
+                                "description": "Optional array of layer URLs for parallax effect",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "url": {
+                                            "type": "string"
+                                        },
+                                        "depth": {
+                                            "type": "number"
+                                        }
+                                    }
+                                }
+                            },
+                            "visualHints": {
+                                "type": "array",
+                                "description": "Optional visual-only clues (icons, symbols) for choices",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "choiceId": {
+                                            "type": "string"
+                                        },
+                                        "icon": {
+                                            "type": "string"
+                                        },
+                                        "color": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "handlerData": {
+                        "type": "object",
+                        "description": "Data visible only to Player B (Handler)",
+                        "required": [
+                            "narrationText"
+                        ],
+                        "properties": {
+                            "narrationText": {
+                                "type": "string",
+                                "description": "Full text of the narration"
+                            },
+                            "intelDocuments": {
+                                "type": "array",
+                                "description": "Optional additional intel (police reports, etc.)",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "title": {
+                                            "type": "string"
+                                        },
+                                        "content": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            },
+                            "choiceDescriptions": {
+                                "type": "array",
+                                "description": "Detailed text descriptions for each choice",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "choiceId": {
+                                            "type": "string"
+                                        },
+                                        "description": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "sharedData": {
+                        "type": "object",
+                        "description": "Data both players receive",
+                        "properties": {
+                            "narrationAudioUrl": {
+                                "type": "string",
+                                "description": "URL or asset path to narration audio file"
+                            },
+                            "ambienceAudioUrl": {
+                                "type": "string",
+                                "description": "URL or asset path to background ambience"
+                            },
+                            "audioDuration": {
+                                "type": "number",
+                                "description": "Duration of narration in seconds"
+                            }
+                        }
+                    },
+                    "choices": {
+                        "type": "array",
+                        "description": "Available choices for this scene",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "choiceId",
+                                "choiceType"
+                            ],
+                            "properties": {
+                                "choiceId": {
+                                    "type": "string",
+                                    "description": "Unique choice identifier"
+                                },
+                                "choiceType": {
+                                    "type": "string",
+                                    "enum": [
+                                        "unanimous",
+                                        "complementary",
+                                        "independent"
+                                    ],
+                                    "description": "How player choices must align"
+                                },
+                                "timerDuration": {
+                                    "type": "number",
+                                    "description": "Decision time in seconds (default: 45)"
+                                },
+                                "outcomes": {
+                                    "type": "array",
+                                    "description": "Possible outcomes based on player selections",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "fieldAgentChoice": {
+                                                "type": "string"
+                                            },
+                                            "handlerChoice": {
+                                                "type": "string"
+                                            },
+                                            "nextSceneId": {
+                                                "type": "string"
+                                            },
+                                            "outcomeType": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "success",
+                                                    "partial",
+                                                    "chaos"
+                                                ]
+                                            }
+                                        }
+                                    }
+                                },
+                                "chaosRoute": {
+                                    "type": "object",
+                                    "description": "Fallback when players disagree or timeout",
+                                    "properties": {
+                                        "nextSceneId": {
+                                            "type": "string"
+                                        },
+                                        "chaosNarration": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "metadata": {
+                        "type": "object",
+                        "description": "Optional metadata for the scene",
+                        "properties": {
+                            "location": {
+                                "type": "string"
+                            },
+                            "timeOfDay": {
+                                "type": "string"
+                            },
+                            "mood": {
+                                "type": "string"
+                            },
+                            "showAdAfter": {
+                                "type": "boolean",
+                                "description": "Whether to show interstitial ad after this scene"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

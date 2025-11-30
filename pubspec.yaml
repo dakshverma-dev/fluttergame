@@ -1,0 +1,60 @@
+name: whispers_in_the_static
+description: A cooperative, narrative-driven mystery game with asymmetrical information mechanics.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # State Management
+  flutter_riverpod: ^2.4.0
+  
+  # Firebase
+  firebase_core: ^2.24.0
+  firebase_database: ^10.4.0
+  
+  # Audio
+  audioplayers: ^5.2.0
+  
+  # Ads
+  google_mobile_ads: ^4.0.0
+  
+  # Images
+  cached_network_image: ^3.3.0
+  
+  # JSON
+  json_annotation: ^4.8.1
+  
+  # Utilities
+  uuid: ^4.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.0
+  json_serializable: ^6.7.0
+
+flutter:
+  uses-material-design: true
+  
+  # assets:
+  #   - assets/images/ch1/
+  #   - assets/audio/ch1/
+  #   - assets/audio/ambience/
+  #   - assets/stories/
+  #   - assets/textures/film_grain.png
+  
+  # fonts:
+  #   - family: Orbitron
+  #     fonts:
+  #       - asset: assets/fonts/Orbitron-Regular.ttf
+  #       - asset: assets/fonts/Orbitron-Bold.ttf
+  #         weight: 700
+  #   - family: RobotoMono
+  #     fonts:
+  #       - asset: assets/fonts/RobotoMono-Regular.ttf
